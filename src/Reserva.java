@@ -1,10 +1,11 @@
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public class Reserva {
     private LocalTime horaReserva;
     private int duracionReserva;
     private int minutosDuracion;
-    private LocalTime finalizacionReseva;
+    private LocalDateTime finalizacionReseva;
 
 
     public LocalTime getHoraReserva() {
@@ -23,15 +24,15 @@ public class Reserva {
         this.duracionReserva = duracionReserva;
     }
 
-    public LocalTime getFinalizacionReseva() {
+    public LocalDateTime getFinalizacionReseva() {
         return finalizacionReseva;
     }
 
-    public void setFinalizacionReseva(LocalTime finalizacionReseva) {
+    public void setFinalizacionReseva(LocalDateTime finalizacionReseva) {
         this.finalizacionReseva = finalizacionReseva;
     }
 
-    public Reserva(LocalTime horaReserva, int duracionReserva,int minutosDuracion) {
+    public Reserva(LocalTime horaReserva, int duracionReserva,int minutosDuracion,int dia,int mes,int anio) {
         this.duracionReserva = duracionReserva;
         this.minutosDuracion = minutosDuracion;
         this.horaReserva = horaReserva;
@@ -48,8 +49,7 @@ public class Reserva {
 
         horaReserva = horaReserva.plusHours(duracionReserva);
         horaReserva = horaReserva.plusMinutes(minutosDuracion);
-
-        this.finalizacionReseva = horaReserva;
+        this.finalizacionReseva = LocalDateTime.of(anio,mes,dia,horaReserva.getHour(),horaReserva.getMinute());
     }
 
 
