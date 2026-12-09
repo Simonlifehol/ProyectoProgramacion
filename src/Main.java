@@ -14,8 +14,11 @@ public class Main {
         String nombre = "";
         String contrasenia = "";
         ArrayList<Reserva> listadeReservasUser = new ArrayList<>();
+        boolean valido = false;
         System.out.println("bienvenido a SportsCenter");
         Usuario usuarioLogueado = new Usuario("","",listadeReservasUser);
+        Usuario administrador = new Usuario("admin","admin",listadeReservasUser);
+        listaUsuarios.add(administrador);
 
 
         do {
@@ -70,15 +73,27 @@ public class Main {
                     opcion = sc.nextLine();
 
                     if (opcion.equalsIgnoreCase("1")) {
-                        System.out.println("Introduce un nombre de usuario: ");
-                        String nombreAux = sc.nextLine();
+                        do {
 
-                        System.out.println("Introduce una contraseña: ");
-                        String contraseniaAux = sc.nextLine();
+                            System.out.println("Introduce un nombre de usuario: ");
+                            String nombreAux = sc.nextLine();
 
-                        Usuario user = new Usuario(nombreAux,contraseniaAux,listadeReservasUser);
-                        listaUsuarios.add(user);
-                        tieneUsuario = true;
+                            System.out.println("Introduce una contraseña: ");
+                            String contraseniaAux = sc.nextLine();
+                            for (int i = 0; i < listaUsuarios.size(); i++) {
+                                if (listaUsuarios.get(i).getNombre().equalsIgnoreCase(nombreAux)) {
+                                    valido = false;
+                                    System.out.println("Has introducido un usuario con nombre repetido");
+                                } else {
+                                    valido = true;
+                                }
+                            }
+                            if (valido) {
+                                Usuario user = new Usuario(nombreAux, contraseniaAux, listadeReservasUser);
+                                listaUsuarios.add(user);
+                                tieneUsuario = true;
+                            }
+                        } while (!valido);
                     }
                     if (opcion.equalsIgnoreCase("2")) {
                         System.out.println("Introduce el usuario a eliminar");
@@ -86,12 +101,13 @@ public class Main {
 
                         for (int i = 0;i < listaUsuarios.size();i++) {
                             if (listaUsuarios.get(i).getNombre().equalsIgnoreCase(nombreAux)) {
+                                String nombree = listaUsuarios.get(i).getNombre();
                                 listaUsuarios.remove(i);
-                                System.out.println("Eliminado el usuario " + listaUsuarios.get(i).getNombre());
+                                System.out.println("Eliminado el usuario " + nombree);
                             }
                         }
 
-                        if (listaUsuarios.isEmpty()) {
+                        if (listaUsuarios.size() <= 1) {
                             tieneUsuario = false;
                         }
                     }
