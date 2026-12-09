@@ -29,7 +29,7 @@ public class Usuario {
         this.reservasUsuario = reservasUsuario;
     }
 
-    public Usuario(String nombre, String contrasenia) {
+    public Usuario(String nombre, String contrasenia ,ArrayList<Reserva> reservasUsuario) {
         this.nombre = nombre;
         this.contrasenia = contrasenia;
     }
