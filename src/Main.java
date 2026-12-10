@@ -1,3 +1,4 @@
+import java.sql.SQLOutput;
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -16,6 +17,7 @@ public class Main {
         String contrasenia = "";
         ArrayList<Reserva> listadeReservasUser = new ArrayList<>();
         boolean valido = false;
+        boolean instalacionValida = false;
         System.out.println("bienvenido a SportsCenter");
         Usuario usuarioLogueado = new Usuario("","",listadeReservasUser);
         Usuario administrador = new Usuario("admin","admin",listadeReservasUser);
@@ -117,6 +119,37 @@ public class Main {
 
                         if (listaUsuarios.size() <= 1) {
                             tieneUsuario = false;
+                        }
+                    }
+                    if (opcion.equalsIgnoreCase("3")) {
+                        String tipoInstalacion = "";
+                        String nombreInstalacion = "";
+                        System.out.println("Introduce el nombre de la instalacion a construir");
+                        nombreInstalacion = sc.nextLine();
+
+                        System.out.println("Introduce el tipo de instalacion que quieres crear");
+                        do {
+                            System.out.println("-Campo");
+                            System.out.println("-Pista");
+                            System.out.println("-Pista atletismo");
+                            System.out.println("-Piscina");
+                            tipoInstalacion = sc.nextLine();
+
+                            if (!tipoInstalacion.equalsIgnoreCase("Campo") && !tipoInstalacion.equalsIgnoreCase("Pista") && !tipoInstalacion.equalsIgnoreCase("Pista atletismo") && !tipoInstalacion.equalsIgnoreCase("Piscina")) {
+                                System.out.println("Ese tipo de instalacion no es valida");
+                            }
+                        } while (!tipoInstalacion.equalsIgnoreCase("Campo") && !tipoInstalacion.equalsIgnoreCase("Pista") && !tipoInstalacion.equalsIgnoreCase("Pista atletismo") && !tipoInstalacion.equalsIgnoreCase("Piscina"));
+                        if (tipoInstalacion.equalsIgnoreCase("campo")) {
+                            String deporte = "";
+                            System.out.println("Introduce el deporte de la instalacion");
+                            do {
+                                System.out.println("-Beisbol");
+                                System.out.println("-Futbol");
+                                System.out.println("-Rugby");
+                                deporte = sc.nextLine();
+
+
+                            } while (!tipoInstalacion.equalsIgnoreCase("futbol") && !tipoInstalacion.equalsIgnoreCase("beisbol") && !tipoInstalacion.equalsIgnoreCase("rugby"));
                         }
                     }
                 } while (!opcion.equalsIgnoreCase("7"));

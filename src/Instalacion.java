@@ -3,13 +3,13 @@ import java.util.ArrayList;
 public class Instalacion {
     private String nombre;
     private String tipo;
-    private int precioHora;
+    private double precioHora;
     private ArrayList<Reserva> reservas = new ArrayList<>();
 
     final double iva = 0.21;
     static int contadorInstalaciones = 0;
 
-    public Instalacion(String nombre, String tipo, int precioHora, ArrayList<Reserva> reservas) {
+    public Instalacion(String nombre, String tipo, double precioHora, ArrayList<Reserva> reservas) {
         this.nombre = nombre;
         this.tipo = tipo;
         this.precioHora = precioHora;
@@ -32,11 +32,11 @@ public class Instalacion {
         this.tipo = tipo;
     }
 
-    public int getPrecioHora() {
+    public double getPrecioHora() {
         return precioHora;
     }
 
-    public void setPrecioHora(int precioHora) {
+    public void setPrecioHora(double precioHora) {
         this.precioHora = precioHora;
     }
 
