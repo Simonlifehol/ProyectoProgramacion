@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-    static void main(String[] args) {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         String opcion = "";
         ArrayList<Usuario> listaUsuarios = new ArrayList<>();
@@ -11,6 +11,7 @@ public class Main {
         boolean tieneUsuario = false;
         boolean existeUsuario = false;
         boolean contraseniaCorrecta = false;
+        boolean salirPrograma = false;
         String nombre = "";
         String contrasenia = "";
         ArrayList<Reserva> listadeReservasUser = new ArrayList<>();
@@ -57,6 +58,7 @@ public class Main {
                     System.out.println("3.Añadir reservas");
                     System.out.println("4.Eliminar reservas");
                     System.out.println("5.Salir");
+                    System.out.println("6.Apagar el programa");
                     opcion = sc.nextLine();
                 } while (!opcion.equalsIgnoreCase("5"));
 
@@ -70,7 +72,13 @@ public class Main {
                     System.out.println("5.Gestionar instalaciones");
                     System.out.println("6.Gestionar usuarios");
                     System.out.println("7.Salir");
+                    System.out.println("8.Apagar el programa");
                     opcion = sc.nextLine();
+
+                    if (opcion.equalsIgnoreCase("8")) {
+                        salirPrograma = true;
+                        break;
+                    }
 
                     if (opcion.equalsIgnoreCase("1")) {
                         do {
@@ -113,6 +121,6 @@ public class Main {
                     }
                 } while (!opcion.equalsIgnoreCase("7"));
             }
-        } while (true);
+        } while (!salirPrograma);
     }
 }
