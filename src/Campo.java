@@ -6,14 +6,21 @@ public class Campo extends Instalacion{
     private int tamanio;
 
 
-    public Campo(String nombre, String tipo, int precioHora, ArrayList<Reserva> reservas) {
+    public Campo(String nombre, String tipo, double precioHora, ArrayList<Reserva> reservas) {
         super(nombre, tipo, precioHora, reservas);
     }
 
-    public Campo(String nombre, String tipo, int precioHora, ArrayList<Reserva> reservas, String deporte, int capaciad, int tamanio) {
+    public Campo(String nombre, String tipo, double precioHora, ArrayList<Reserva> reservas, String deporte, int capaciad) {
         super(nombre, tipo, precioHora, reservas);
         this.deporte = deporte;
         this.capaciad = capaciad;
-        this.tamanio = tamanio;
+
+        if (deporte.equalsIgnoreCase("futbol")) {
+            this.tamanio = 7140;
+        } else if (deporte.equalsIgnoreCase("rugby")) {
+            this.tamanio = 7000;
+        } else if (deporte.equalsIgnoreCase("beisbol")) {
+            this.tamanio = 11000;
+        }
     }
 }

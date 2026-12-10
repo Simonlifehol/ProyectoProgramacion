@@ -127,6 +127,8 @@ public class Main {
                         System.out.println("Introduce el nombre de la instalacion a construir");
                         nombreInstalacion = sc.nextLine();
 
+
+
                         System.out.println("Introduce el tipo de instalacion que quieres crear");
                         do {
                             System.out.println("-Campo");
@@ -139,18 +141,21 @@ public class Main {
                                 System.out.println("Ese tipo de instalacion no es valida");
                             }
                         } while (!tipoInstalacion.equalsIgnoreCase("Campo") && !tipoInstalacion.equalsIgnoreCase("Pista") && !tipoInstalacion.equalsIgnoreCase("Pista atletismo") && !tipoInstalacion.equalsIgnoreCase("Piscina"));
-                        if (tipoInstalacion.equalsIgnoreCase("campo")) {
-                            String deporte = "";
-                            System.out.println("Introduce el deporte de la instalacion");
-                            do {
-                                System.out.println("-Beisbol");
-                                System.out.println("-Futbol");
-                                System.out.println("-Rugby");
-                                deporte = sc.nextLine();
 
+                        double precioHora = 0;
+                        do {
+                            try {
+                                System.out.println("Introduce el precio por hora de la instalacion");
+                                precioHora = sc.nextDouble();
+                                valido = true;
+                            } catch (Exception e) {
+                                System.out.println("El valor introducido es invalido");
+                                valido = false;
+                                sc.nextLine();
+                            }
+                        } while (!valido);
 
-                            } while (!tipoInstalacion.equalsIgnoreCase("futbol") && !tipoInstalacion.equalsIgnoreCase("beisbol") && !tipoInstalacion.equalsIgnoreCase("rugby"));
-                        }
+                        instalaciones.add(Instalacion.crearInstalacion(nombreInstalacion,tipoInstalacion,precioHora));
                     }
                 } while (!opcion.equalsIgnoreCase("7"));
             }
