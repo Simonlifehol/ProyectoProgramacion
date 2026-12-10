@@ -147,6 +147,7 @@ public class Main {
                             try {
                                 System.out.println("Introduce el precio por hora de la instalacion");
                                 precioHora = sc.nextDouble();
+                                sc.nextLine();
                                 valido = true;
                             } catch (Exception e) {
                                 System.out.println("El valor introducido es invalido");
@@ -155,7 +156,7 @@ public class Main {
                             }
                         } while (!valido);
 
-                        instalaciones.add(Instalacion.crearInstalacion(nombreInstalacion,tipoInstalacion,precioHora));
+                        instalaciones.add(Instalacion.crearInstalacion(nombreInstalacion,tipoInstalacion,precioHora,sc));
                     }
                 } while (!opcion.equalsIgnoreCase("7"));
             }

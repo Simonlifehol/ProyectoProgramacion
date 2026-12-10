@@ -49,9 +49,8 @@ public class Instalacion {
         this.reservas = reservas;
     }
 
-    public static Instalacion crearInstalacion(String nombre,String tipoInstalacion,double precioHora) {
+    public static Instalacion crearInstalacion(String nombre,String tipoInstalacion,double precioHora,Scanner sc) {
 
-        Scanner sc = new Scanner(System.in);
         boolean valido = false;
         ArrayList<Instalacion> instalacionAux = new ArrayList<>();
         String deporte = "";
