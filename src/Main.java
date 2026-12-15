@@ -169,7 +169,7 @@ public class Main {
                         System.out.println("Introduce la instalación a eliminar");
                         String nombreAux = sc.nextLine();
 
-                        for (int i = 0;i < listaUsuarios.size();i++) {
+                        for (int i = 0;i < instalaciones.size();i++) {
                             if (instalaciones.get(i).getNombre().equalsIgnoreCase(nombreAux)) {
                                 String nombree = instalaciones.get(i).getNombre();
                                 instalaciones.remove(i);
