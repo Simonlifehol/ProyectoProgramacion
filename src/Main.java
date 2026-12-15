@@ -18,6 +18,8 @@ public class Main {
         ArrayList<Reserva> listadeReservasUser = new ArrayList<>();
         boolean valido = false;
         boolean instalacionValida = false;
+        boolean tieneInstalacion = false;
+        boolean tieneContrasenia = false;
         System.out.println("bienvenido a SportsCenter");
         Usuario usuarioLogueado = new Usuario("","",listadeReservasUser);
         Usuario administrador = new Usuario("admin","admin",listadeReservasUser);
@@ -25,7 +27,7 @@ public class Main {
 
 
         do {
-            if (tieneUsuario) {
+            if (tieneUsuario && tieneInstalacion) {
                 System.out.println("Iniciar sesion");
                 do {
                     System.out.println("Introduce un nombre de usuario: ");
@@ -38,7 +40,9 @@ public class Main {
                         userAux = listaUsuarios.get(i);
                         if (userAux.getNombre().equalsIgnoreCase(nombre)) {
                             existeUsuario = true;
-                            break;
+                            if (userAux.getContrasenia().equalsIgnoreCase(contrasenia)) {
+                                tieneContrasenia = true;
+                            }
                         }
                     }
 
@@ -114,6 +118,7 @@ public class Main {
                                 String nombree = listaUsuarios.get(i).getNombre();
                                 listaUsuarios.remove(i);
                                 System.out.println("Eliminado el usuario " + nombree);
+                                break;
                             }
                         }
 
@@ -157,7 +162,27 @@ public class Main {
                         } while (!valido);
 
                         instalaciones.add(Instalacion.crearInstalacion(nombreInstalacion,tipoInstalacion,precioHora,sc));
+                        tieneInstalacion = true;
                     }
+
+                    if (opcion.equalsIgnoreCase("4")) {
+                        System.out.println("Introduce la instalación a eliminar");
+                        String nombreAux = sc.nextLine();
+
+                        for (int i = 0;i < listaUsuarios.size();i++) {
+                            if (instalaciones.get(i).getNombre().equalsIgnoreCase(nombreAux)) {
+                                String nombree = instalaciones.get(i).getNombre();
+                                instalaciones.remove(i);
+                                System.out.println("Eliminado la instalación " + nombree);
+                                break;
+                            }
+                        }
+
+                        if (instalaciones.size() <= 1) {
+                            tieneInstalacion = false;
+                        }
+                    }
+
                 } while (!opcion.equalsIgnoreCase("7"));
             }
         } while (!salirPrograma);
